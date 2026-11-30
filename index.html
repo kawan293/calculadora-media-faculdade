@@ -301,7 +301,7 @@
     <div class="detalhe" id="detalheAluno"></div>
   </div>
 
-  <footer>Média semestral igual ou maior que 7 aprova direto. Entre 4 e 7 dá direito à PF. Média mais PF dividido por 2, igual ou maior que 5, aprova.</footer>
+  <footer>MS igual ou inferior a 3,9 reprova direto. MS igual ou superior a 7,0 aprova direto. MS entre 4,0 e 6,9 fica para a PF: MF = (MS + PF) / 2, aprova com MF igual ou superior a 5,0.</footer>
 </div>
 
 <script>
@@ -341,12 +341,12 @@
       togglePfField(false);
       mediaValor.textContent = media.toFixed(2);
       statusAluno.textContent = 'APROVADO';
-      detalheAluno.textContent = 'Média semestral igual ou maior que 7. Aprovado direto, sem necessidade de PF.';
+      detalheAluno.textContent = 'Média semestral igual ou maior que 7,0. Aprovado direto, sem necessidade de PF.';
       resultado.classList.add('approved');
       return;
     }
 
-    if (media >= 4 && media < 7) {
+    if (media >= 4) {
       togglePfField(true);
       const pf = parseFloat(pfInput.value);
 
@@ -356,7 +356,7 @@
       if (isNaN(pf)) {
         mediaValor.textContent = media.toFixed(2);
         statusAluno.textContent = 'DIREITO À PF';
-        detalheAluno.innerHTML = `Média entre 4 e 7. Informe a nota da PF para calcular o resultado final.
+        detalheAluno.innerHTML = `Média entre 4,0 e 6,9. Informe a nota da PF para calcular o resultado final.
           <div class="minimo">Nota mínima necessária na PF: <strong>${notaMinima.toFixed(2)}</strong></div>`;
         resultado.classList.add('pf-eligible');
         return;
@@ -367,12 +367,12 @@
       if (mediaFinal >= 5) {
         mediaValor.textContent = mediaFinal.toFixed(2);
         statusAluno.textContent = 'APROVADO';
-        detalheAluno.textContent = `Média semestral (${media.toFixed(2)}) + PF (${pf.toFixed(2)}) / 2 = ${mediaFinal.toFixed(2)}. Igual ou maior que 5, aprovado!`;
+        detalheAluno.textContent = `Média semestral (${media.toFixed(2)}) + PF (${pf.toFixed(2)}) / 2 = ${mediaFinal.toFixed(2)}. Igual ou maior que 5,0, aprovado!`;
         resultado.classList.add('approved');
       } else {
         mediaValor.textContent = mediaFinal.toFixed(2);
         statusAluno.textContent = 'REPROVADO';
-        detalheAluno.innerHTML = `Média semestral (${media.toFixed(2)}) + PF (${pf.toFixed(2)}) / 2 = ${mediaFinal.toFixed(2)}. Menor que 5, reprovado.
+        detalheAluno.innerHTML = `Média semestral (${media.toFixed(2)}) + PF (${pf.toFixed(2)}) / 2 = ${mediaFinal.toFixed(2)}. Menor que 5,0, reprovado.
           <div class="minimo">Nota mínima que precisava na PF: <strong>${notaMinima.toFixed(2)}</strong></div>`;
         resultado.classList.add('failed');
       }
@@ -382,7 +382,7 @@
     togglePfField(false);
     mediaValor.textContent = media.toFixed(2);
     statusAluno.textContent = 'REPROVADO';
-    detalheAluno.textContent = 'Média semestral menor que 4. Sem direito à PF, reprovado direto.';
+    detalheAluno.textContent = 'Média semestral igual ou inferior a 3,9. Reprovado diretamente, sem Prova Final.';
     resultado.classList.add('failed');
   }
 
